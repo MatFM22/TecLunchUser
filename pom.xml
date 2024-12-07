@@ -113,14 +113,37 @@
             <artifactId>spring-security-oauth2-jose</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.24</version>  <!-- Asegúrate de usar la versión más reciente -->
+            <scope>provided</scope> <!-- Esto significa que Lombok se usa solo en tiempo de compilación -->
+        </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
     </build>
 </project>
